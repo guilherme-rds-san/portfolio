@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base titulo="Página não encontrada">
+  <section class="conteiner nao">
+    <p class="codigo">Erro 404</p>
+    <h1>Página não encontrada</h1>
+    <p>O endereço acessado não existe ou mudou de lugar.</p>
+    <a class="botao" href="/">Voltar para o início</a>
+  </section>
+</Base>
+<style>
+  .nao { padding-block: clamp(5rem, 14vw, 9rem); display: grid; gap: 1.25rem; justify-items: start; }
+  .codigo { color: var(--acento); font-weight: 600; }
+  h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-stretch: 85%; letter-spacing: -0.03em; }
+  p { color: var(--texto-2); font-size: 1.15rem; }
+</style>

@@ -1,0 +1,51 @@
+---
+import { perfil } from '../conteudo/perfil';
+const naHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
+const base = naHome ? '' : '/';
+const links = [
+  ['servicos', 'Serviços'],
+  ['projetos', 'Projetos'],
+  ['habilidades', 'Habilidades'],
+  ['experiencia', 'Experiência'],
+];
+---
+<header class="cabecalho">
+  <div class="conteiner barra">
+    <a class="marca" href="/" aria-label={`${perfil.nome}, página inicial`}>
+      <span class="sigla" aria-hidden="true">GR</span>
+      <span class="nome">{perfil.nomeCurto}</span>
+    </a>
+    <nav aria-label="Seções">
+      <ul>
+        {links.map(([id, rotulo]) => <li class="link"><a href={`${base}#${id}`}>{rotulo}</a></li>)}
+        <li><a class="contato" href={`${base}#contato`}>Fale comigo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .cabecalho {
+    position: sticky; top: 0; z-index: 30;
+    background: rgb(15 19 28 / 0.82);
+    backdrop-filter: blur(10px) saturate(1.2);
+    border-bottom: 1px solid var(--linha);
+  }
+  .barra { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
+  .marca { display: inline-flex; align-items: center; gap: 0.7rem; min-height: 44px; color: var(--texto); text-decoration: none; font-weight: 600; font-size: 1.05rem; }
+  .marca:hover { color: var(--texto); text-decoration: none; }
+  .sigla {
+    display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 8px;
+    background: var(--acento); color: #0f131c; font-size: 0.9rem; font-weight: 700; font-stretch: 85%;
+  }
+  ul { display: flex; align-items: center; gap: 0.15rem; list-style: none; margin: 0; padding: 0; }
+  nav a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.8rem;
+    color: var(--texto-2); text-decoration: none; font-weight: 500; font-size: 0.97rem; border-radius: var(--raio-p);
+  }
+  nav a:hover { color: var(--texto); background: var(--superficie); }
+  nav a.contato { color: #0f131c; background: var(--acento); margin-left: 0.5rem; font-weight: 600; }
+  nav a.contato:hover { background: var(--acento-forte); color: #0f131c; }
+  @media (max-width: 880px) { .link { display: none; } }
+  @media (max-width: 360px) { .nome { display: none; } }
+</style>

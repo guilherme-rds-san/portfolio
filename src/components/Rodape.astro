@@ -1,0 +1,17 @@
+---
+import { perfil, empresa } from '../conteudo/perfil';
+const ano = new Date().getFullYear();
+---
+<footer class="rodape">
+  <div class="conteiner linha">
+    <p><strong>{perfil.nome}</strong>. {perfil.papel}. {empresa.nome}: {empresa.chamada.toLowerCase()}.</p>
+    <p class="nota">© {ano}. Os projetos são descritos sem dados que identifiquem infraestrutura, clientes ou pessoas.</p>
+  </div>
+</footer>
+
+<style>
+  .rodape { border-top: 1px solid var(--linha); padding-block: 2.25rem 2.75rem; color: var(--texto-3); font-size: 0.95rem; }
+  .linha { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; }
+  strong { color: var(--texto-2); font-weight: 600; }
+  .nota { max-width: 34rem; }
+</style>

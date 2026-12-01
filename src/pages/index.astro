@@ -1,0 +1,351 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Camadas from '../components/Camadas.astro';
+import Texto from '../components/Texto.astro';
+import Icone from '../components/Icone.astro';
+import foto from '../assets/perfil.jpg';
+import {
+  perfil, fatos, empresa, servicos, etapas, habilidades, experiencias,
+  formacao, certificacoes, validacaoCertificados, cursos, idiomas,
+} from '../conteudo/perfil';
+
+const projetos = (await getCollection('projetos')).sort((a, b) => a.data.ordem - b.data.ordem);
+const [principal, ...demais] = projetos;
+const pendente = (v: string) => v.startsWith('[');
+const c = perfil.contato;
+const contatos = [
+  c.email && { tipo: 'email', rotulo: 'E-mail', valor: c.email, href: `mailto:${c.email}` },
+  c.whatsapp && { tipo: 'whatsapp', rotulo: 'WhatsApp', valor: c.whatsapp, href: `https://wa.me/${c.whatsapp.replace(/\D/g, '')}` },
+  c.linkedin && { tipo: 'linkedin', rotulo: 'LinkedIn', valor: c.linkedin, href: c.linkedin },
+  c.github && { tipo: 'github', rotulo: 'GitHub', valor: c.github, href: c.github },
+].filter(Boolean) as { tipo: 'email' | 'linkedin' | 'github' | 'whatsapp'; rotulo: string; valor: string; href: string }[];
+---
+<Base>
+  <!-- Topo -->
+  <section class="topo">
+    <div class="conteiner topo-grade">
+      <div class="topo-texto">
+        <p class="quem"><span class="ponto" aria-hidden="true"></span>{perfil.nome}, {perfil.papel.toLowerCase()}</p>
+        <h1>{perfil.chamada}</h1>
+        <p class="apresentacao">{perfil.apresentacao}</p>
+        <div class="acoes">
+          <a class="botao" href="#servicos">Conhecer os serviços</a>
+          <a class="botao contorno" href="#projetos">Ver projetos</a>
+        </div>
+        <p class="local"><Icone nome="local" /><span>{perfil.local}</span><span class="disp"><Texto t={perfil.disponibilidade} /></span></p>
+      </div>
+      <Camadas />
+    </div>
+  </section>
+
+  <!-- Serviços (TechGRB) -->
+  <section class="secao servicos" id="servicos" aria-labelledby="t-servicos">
+    <div class="conteiner">
+      <div class="secao-cabeca">
+        <p class="rotulo">{empresa.nome}</p>
+        <h2 id="t-servicos">{empresa.chamada}</h2>
+        <p>{empresa.texto}</p>
+      </div>
+      <div class="servicos-grade">
+        {servicos.map((s) => (
+          <article class="servico">
+            <h3>{s.titulo}</h3>
+            <p>{s.texto}</p>
+            <ul class="marcadores">{s.itens.map((i) => <li>{i}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+      <div class="processo">
+        <h3>Como trabalho</h3>
+        <ol>
+          {etapas.map((e, i) => (
+            <li>
+              <span class="passo" aria-hidden="true">{i + 1}</span>
+              <div><strong>{e.titulo}</strong><p>{e.texto}</p></div>
+            </li>
+          ))}
+        </ol>
+        <a class="botao" href="#contato">Solicitar orçamento</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projetos -->
+  <section class="secao" id="projetos" aria-labelledby="t-projetos">
+    <div class="conteiner">
+      <div class="secao-cabeca">
+        <p class="rotulo">Projetos</p>
+        <h2 id="t-projetos">Sistemas em produção</h2>
+        <p>Aplicações que concebi, desenvolvi e mantenho em operação, usadas todos os dias por equipes técnicas. Cada uma tem uma página com o contexto, as decisões técnicas e os resultados.</p>
+      </div>
+
+      <a class="projeto principal" href={`/projetos/${principal.id}/`}>
+        <span class="area">{principal.data.area}</span>
+        <h3>{principal.data.titulo}</h3>
+        <p>{principal.data.resumo}</p>
+        <ul class="etiquetas" aria-label="Tecnologias">{principal.data.stack.slice(0, 7).map((s) => <li>{s}</li>)}</ul>
+        <span class="ver">Ler o estudo de caso</span>
+      </a>
+
+      <div class="projetos-grade">
+        {demais.map((p) => (
+          <a class:list={['projeto', { proprio: p.data.proprio }]} href={`/projetos/${p.id}/`}>
+            <span class="area">{p.data.area}{p.data.proprio && ', projeto próprio'}</span>
+            <h3>{p.data.titulo}</h3>
+            <p>{p.data.resumo}</p>
+            <ul class="etiquetas" aria-label="Tecnologias">{p.data.stack.slice(0, 5).map((s) => <li>{s}</li>)}</ul>
+            <span class="ver">Ler o estudo de caso</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre -->
+  <section class="secao" id="sobre" aria-labelledby="t-sobre">
+    <div class="conteiner sobre-grade">
+      <figure class="retrato">
+        <Picture src={foto} alt={`Foto de ${perfil.nome}`} widths={[320, 480, 640]} sizes="(min-width: 960px) 360px, 80vw" formats={['avif', 'webp']} />
+      </figure>
+      <div>
+        <div class="secao-cabeca curta">
+          <p class="rotulo">Sobre</p>
+          <h2 id="t-sobre">Desenvolvimento com os pés na infraestrutura</h2>
+        </div>
+        {perfil.sobre.map((p) => <p class="sobre-p">{p}</p>)}
+        <dl class="fatos">
+          {fatos.map((f) => <div><dt>{f.valor}</dt><dd>{f.texto}</dd></div>)}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Habilidades -->
+  <section class="secao" id="habilidades" aria-labelledby="t-hab">
+    <div class="conteiner">
+      <div class="secao-cabeca">
+        <p class="rotulo">Habilidades</p>
+        <h2 id="t-hab">Do código ao servidor</h2>
+        <p>O foco é o desenvolvimento, apoiado por experiência real em infraestrutura e redes.</p>
+      </div>
+      <div class="hab-grade">
+        {habilidades.map((h) => (
+          <section class:list={['hab', { destaque: h.destaque }]} aria-labelledby={`h-${h.titulo}`}>
+            <h3 id={`h-${h.titulo}`}>{h.titulo}</h3>
+            <p class="hab-texto">{h.texto}</p>
+            <div class="hab-grupos">
+              {h.grupos.map((g) => (
+                <div class="hab-grupo">
+                  <h4>{g.nome}</h4>
+                  <ul class="etiquetas">{g.itens.map((i) => <li>{i}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Experiência e formação -->
+  <section class="secao" id="experiencia" aria-labelledby="t-exp">
+    <div class="conteiner exp-grade">
+      <div>
+        <div class="secao-cabeca curta">
+          <p class="rotulo">Trajetória</p>
+          <h2 id="t-exp">Experiência</h2>
+        </div>
+        <ol class="linha-tempo">
+          {experiencias.map((e) => (
+            <li class="exp">
+              <header>
+                <h3>{e.empresa}</h3>
+                <p class="exp-desc">{e.descricao}</p>
+              </header>
+              <ul class="cargos">{e.cargos.map((cg) => <li><strong>{cg.cargo}</strong><span>{cg.periodo}</span></li>)}</ul>
+              <ul class="exp-itens">{e.itens.map((i) => <li>{i}</li>)}</ul>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <aside class="lateral" aria-label="Formação e certificações">
+        <div class="bloco">
+          <h3>Formação</h3>
+          <ul class="lista">{formacao.map((f) => <li><strong>{f.curso}</strong><span>{f.instituicao}</span><span>{f.periodo}</span></li>)}</ul>
+        </div>
+        <div class="bloco">
+          <h3>Certificações</h3>
+          <ul class="lista">{certificacoes.map((ct) => <li><strong>{ct.sigla}</strong><span>{ct.nome}</span><span>{ct.data}, código {ct.codigo}</span></li>)}</ul>
+          <p class="nota">Validação no <a href={validacaoCertificados} rel="noopener">site oficial da MikroTik</a>.</p>
+        </div>
+        <div class="bloco">
+          <h3>Cursos</h3>
+          <ul class="lista">{cursos.map((cs) => <li><strong>{cs.nome}</strong><span>{cs.emissor}, {cs.carga}, {cs.data}</span></li>)}</ul>
+        </div>
+        <div class="bloco">
+          <h3>Idiomas</h3>
+          <ul class="lista">{idiomas.map((i) => <li><strong>{i.idioma}</strong><span>{i.nivel}</span></li>)}</ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section class="secao contato" id="contato" aria-labelledby="t-contato">
+    <div class="conteiner contato-caixa">
+      <div>
+        <p class="rotulo">Contato</p>
+        <h2 id="t-contato">Vamos tirar o seu projeto do papel?</h2>
+        <p>Peça um orçamento de site, sistema, hospedagem ou serviço de redes. Atendo de forma remota empresas de todo o Brasil e respondo pessoalmente.</p>
+      </div>
+      <ul class="canais">
+        {contatos.map((ct) => (
+          <li>
+            {pendente(ct.valor)
+              ? <span class="canal sem-link"><Icone nome={ct.tipo} /><span>{ct.rotulo}</span><Texto t={ct.valor} /></span>
+              : <a class="canal" href={ct.href} rel="noopener"><Icone nome={ct.tipo} /><span>{ct.rotulo}</span><span class="canal-valor">{ct.valor.replace(/^https?:\/\/(www\.)?/, '')}</span></a>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Topo */
+  .topo { padding-block: clamp(3.5rem, 9vw, 7rem) clamp(4rem, 9vw, 7rem); position: relative; isolation: isolate; }
+  .topo::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(60rem 30rem at 85% 10%, rgb(165 180 255 / 0.09), transparent 70%);
+  }
+  .topo-grade { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 1000px) { .topo-grade { grid-template-columns: 1.15fr 0.85fr; gap: 4.5rem; } }
+  .quem { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--texto-2); font-weight: 500; }
+  .ponto { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #6ee7a8; box-shadow: 0 0 0 4px rgb(110 231 168 / 0.15); flex: none; }
+  h1 { font-size: clamp(2.6rem, 6.4vw, 4.75rem); font-weight: 600; font-stretch: 85%; letter-spacing: -0.035em; line-height: 1.02; margin-top: 1.25rem; max-width: 15ch; }
+  .apresentacao { font-size: clamp(1.1rem, 1.8vw, 1.3rem); line-height: 1.55; color: var(--texto-2); margin-top: 1.5rem; max-width: 38rem; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.25rem; }
+  .local { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1.75rem; color: var(--texto-3); font-size: 0.95rem; }
+  .local :global(svg) { width: 1.05rem; height: 1.05rem; flex: none; }
+  .disp { padding-left: 0.75rem; margin-left: 0.25rem; border-left: 1px solid var(--linha); color: var(--texto-2); }
+
+  /* Serviços */
+  .servicos { background: var(--fundo-2); }
+  .servicos-grade { display: grid; gap: 1px; background: var(--linha); border: 1px solid var(--linha); border-radius: 16px; overflow: hidden; }
+  @media (min-width: 760px) {
+    .servicos-grade { grid-template-columns: 1fr 1fr; }
+    .servico:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+  .servico { background: var(--fundo-2); padding: clamp(1.6rem, 3vw, 2.25rem); display: grid; gap: 0.75rem; align-content: start; }
+  .servico h3 { font-size: 1.4rem; font-stretch: 92%; }
+  .servico p { color: var(--texto-2); }
+  .marcadores { list-style: none; margin: 0.35rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; color: var(--texto); font-size: 0.95rem; }
+  .marcadores li { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .marcadores li::before { content: ''; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--acento); }
+  .processo { margin-top: clamp(3rem, 6vw, 4.5rem); display: grid; gap: 1.75rem; }
+  .processo h3 { font-size: 1.35rem; }
+  .processo ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+  @media (min-width: 900px) { .processo ol { grid-template-columns: repeat(4, 1fr); gap: 2rem; } }
+  .processo li { display: grid; grid-template-columns: auto 1fr; gap: 0.9rem; align-items: start; }
+  .passo { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 1px solid var(--acento-borda); color: var(--acento); font-weight: 600; font-size: 0.95rem; }
+  .processo strong { font-weight: 600; font-size: 1.05rem; }
+  .processo li p { color: var(--texto-2); font-size: 0.97rem; margin-top: 0.2rem; }
+  .processo .botao { justify-self: start; }
+
+  /* Projetos */
+  .projeto {
+    display: grid; gap: 0.75rem; align-content: start;
+    padding: clamp(1.5rem, 3vw, 2rem); border-radius: 16px;
+    background: var(--superficie); border: 1px solid var(--linha);
+    color: var(--texto); text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s, background-color 0.2s;
+  }
+  .projeto:hover { border-color: var(--acento-borda); color: var(--texto); text-decoration: none; transform: translateY(-2px); }
+  .projeto h3 { font-size: 1.35rem; font-stretch: 92%; }
+  .projeto p { color: var(--texto-2); font-size: 0.98rem; }
+  .projeto .etiquetas { margin-top: 0.35rem; }
+  .area { color: var(--acento); font-weight: 600; font-size: 0.9rem; }
+  .ver { margin-top: 0.5rem; color: var(--acento); font-weight: 600; font-size: 0.97rem; }
+  .projeto:hover .ver { text-decoration: underline; text-underline-offset: 0.2em; }
+  .principal { margin-bottom: 1.25rem; background: linear-gradient(135deg, var(--superficie-2), var(--superficie) 60%); border-color: var(--linha-forte); }
+  .principal h3 { font-size: clamp(1.6rem, 3vw, 2.25rem); max-width: 26ch; }
+  .principal p { font-size: 1.07rem; max-width: 48rem; }
+  .projetos-grade { display: grid; gap: 1.25rem; }
+  @media (min-width: 760px) { .projetos-grade { grid-template-columns: 1fr 1fr; } .projeto.proprio { grid-column: 1 / -1; } }
+  .projeto.proprio { border-style: dashed; border-color: var(--acento-borda); }
+  .projeto.proprio p { max-width: 48rem; }
+  @media (prefers-reduced-motion: reduce) { .projeto, .projeto:hover { transform: none; transition: none; } }
+
+  /* Sobre */
+  .sobre-grade { display: grid; gap: 3rem; align-items: start; }
+  @media (min-width: 960px) { .sobre-grade { grid-template-columns: 360px 1fr; gap: 5rem; } }
+  .retrato { margin: 0; width: min(100%, 360px); }
+  .retrato :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 16px; border: 1px solid var(--linha); }
+  .curta { margin-bottom: 1.5rem; }
+  .sobre-p { color: var(--texto-2); font-size: 1.1rem; max-width: 42rem; }
+  .sobre-p + .sobre-p { margin-top: 1.1rem; }
+  .sobre-p:first-of-type { color: var(--texto); font-size: 1.2rem; }
+  .fatos { margin: 2.5rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .fatos div { border-top: 1px solid var(--linha-forte); padding-top: 1rem; }
+  .fatos dt { font-size: 2rem; font-weight: 600; font-stretch: 85%; letter-spacing: -0.03em; }
+  .fatos dd { margin: 0.25rem 0 0; color: var(--texto-2); font-size: 0.95rem; }
+
+  /* Habilidades */
+  .hab-grade { display: grid; gap: 1.25rem; }
+  @media (min-width: 1000px) { .hab-grade { grid-template-columns: 1fr 1fr; } .hab.destaque { grid-row: span 2; } }
+  .hab { padding: clamp(1.5rem, 3vw, 2rem); border-radius: 16px; background: var(--superficie); border: 1px solid var(--linha); }
+  .hab.destaque { border-color: var(--acento-borda); background: linear-gradient(160deg, rgb(165 180 255 / 0.07), var(--superficie) 45%); }
+  .hab h3 { font-size: 1.45rem; font-stretch: 92%; }
+  .hab-texto { color: var(--texto-2); margin-top: 0.4rem; }
+  .hab-grupos { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
+  .hab-grupo h4 { font-size: 0.95rem; font-weight: 600; color: var(--texto); margin-bottom: 0.55rem; letter-spacing: 0; }
+  .hab.destaque .etiquetas li { color: var(--texto); }
+
+  /* Experiência */
+  .exp-grade { display: grid; gap: 3rem; }
+  @media (min-width: 1000px) { .exp-grade { grid-template-columns: 1.6fr 1fr; gap: 4.5rem; } }
+  .linha-tempo { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.5rem; }
+  .exp { position: relative; padding-left: 1.5rem; border-left: 1px solid var(--linha-forte); }
+  .exp::before { content: ''; position: absolute; left: -0.35rem; top: 0.45rem; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--fundo); border: 2px solid var(--acento); }
+  .exp h3 { font-size: 1.4rem; font-stretch: 92%; }
+  .exp-desc { color: var(--texto-3); font-size: 0.97rem; margin-top: 0.15rem; }
+  .cargos { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.35rem; }
+  .cargos li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.1rem 1rem; }
+  .cargos li:first-child strong { color: var(--acento); }
+  .cargos strong { font-weight: 600; }
+  .cargos span { color: var(--texto-3); font-size: 0.93rem; }
+  .exp-itens { margin: 1rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.5rem; color: var(--texto-2); }
+  .exp-itens li::marker { color: var(--texto-3); }
+  .lateral { display: grid; gap: 1.25rem; align-content: start; }
+  .bloco { padding: 1.5rem; border-radius: 16px; background: var(--superficie); border: 1px solid var(--linha); }
+  .bloco h3 { font-size: 1.1rem; margin-bottom: 0.75rem; }
+  .lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.85rem; }
+  .lista li { display: grid; gap: 0.05rem; }
+  .lista strong { font-weight: 600; }
+  .lista span { color: var(--texto-2); font-size: 0.93rem; }
+  .nota { margin-top: 0.9rem; font-size: 0.9rem; color: var(--texto-3); }
+
+  /* Contato */
+  .contato-caixa {
+    display: grid; gap: 2.5rem; align-items: end;
+    padding: clamp(2rem, 5vw, 3.5rem); border-radius: 20px;
+    background: linear-gradient(140deg, rgb(165 180 255 / 0.12), var(--superficie) 55%);
+    border: 1px solid var(--acento-borda);
+  }
+  @media (min-width: 960px) { .contato-caixa { grid-template-columns: 1.2fr 1fr; gap: 4rem; } }
+  .contato .rotulo { color: var(--acento); font-weight: 600; }
+  .contato h2 { font-size: clamp(2.1rem, 4.8vw, 3.4rem); font-stretch: 85%; letter-spacing: -0.03em; margin-top: 0.75rem; }
+  .contato p:not(.rotulo) { margin-top: 1rem; color: var(--texto-2); font-size: 1.1rem; max-width: 34rem; }
+  .canais { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+  .canal {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; min-height: 56px; padding: 0.8rem 1.1rem;
+    border: 1px solid var(--linha-forte); border-radius: var(--raio); background: var(--fundo-2);
+    color: var(--texto); text-decoration: none; font-weight: 600;
+  }
+  a.canal:hover { border-color: var(--acento); color: var(--texto); text-decoration: none; }
+  .canal :global(svg) { width: 1.3rem; height: 1.3rem; flex: none; color: var(--acento); }
+  .canal-valor { font-weight: 400; color: var(--texto-2); margin-left: auto; overflow-wrap: anywhere; }
+  .sem-link { border-style: dashed; color: var(--texto-2); }
+</style>

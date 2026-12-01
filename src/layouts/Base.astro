@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import { perfil } from '../conteudo/perfil';
+import foto from '../assets/perfil.jpg';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+
+interface Props { titulo?: string; descricao?: string; tipo?: 'website' | 'article' }
+const { titulo, descricao = perfil.descricao, tipo = 'website' } = Astro.props;
+const tituloFinal = titulo ? `${titulo} | ${perfil.nomeCurto}` : `${perfil.nome} | ${perfil.titulo}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = await getImage({ src: foto, width: 800, format: 'jpg' });
+const ogUrl = new URL(og.src, Astro.site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: perfil.nome,
+  jobTitle: perfil.papel,
+  description: perfil.descricao,
+  url: Astro.site?.href,
+  image: ogUrl,
+  sameAs: [perfil.contato.linkedin, perfil.contato.github].filter((v) => v && !v.startsWith('[')),
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloFinal}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0f131c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={tituloFinal} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <Cabecalho />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Rodape />
+  </body>
+</html>

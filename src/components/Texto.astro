@@ -1,0 +1,6 @@
+---
+// Mostra um texto; trechos entre colchetes ([preencher: ...]) viram pendência marcada.
+interface Props { t: string }
+const partes = String(Astro.props.t).split(/(\[[^\]]+\])/g).filter(Boolean);
+---
+{partes.map((p) => (p.startsWith('[') && p.endsWith(']') ? <mark class="pendente">{p.slice(1, -1)}</mark> : p))}
