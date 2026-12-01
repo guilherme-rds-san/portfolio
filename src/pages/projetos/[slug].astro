@@ -50,10 +50,10 @@ const d = projeto.data;
 </Base>
 
 <style>
-  .caso-topo { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2.5rem, 5vw, 3.5rem); border-bottom: 1px solid var(--linha); background: radial-gradient(50rem 22rem at 90% 0%, rgb(165 180 255 / 0.08), transparent 70%); }
+  .caso-topo { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2.5rem, 5vw, 3.5rem); border-bottom: 1px solid var(--linha); background: radial-gradient(50rem 22rem at 90% 0%, oklch(0.74 0.095 236 / 0.1), transparent 70%); }
   .voltar a { font-weight: 600; display: inline-flex; min-height: 44px; align-items: center; }
   .area { color: var(--acento); font-weight: 600; margin-top: 1rem; }
-  h1 { font-size: clamp(2.2rem, 5.4vw, 4rem); font-weight: 600; font-stretch: 85%; letter-spacing: -0.035em; margin-top: 0.6rem; max-width: 22ch; }
+  h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.02; margin-top: 0.6rem; max-width: 20ch; }
   .resumo { font-size: clamp(1.1rem, 2vw, 1.3rem); color: var(--texto-2); margin-top: 1.25rem; max-width: 48rem; line-height: 1.55; }
   .meta { display: grid; gap: 1.25rem 3rem; margin: 2.25rem 0 0; padding: 1.5rem; border-radius: 16px; background: var(--superficie); border: 1px solid var(--linha); }
   @media (min-width: 860px) { .meta { grid-template-columns: 2fr 1fr; } .meta-stack { grid-column: 1 / -1; } }
@@ -71,9 +71,9 @@ const d = projeto.data;
   @media (max-width: 999px) { .indice ol { display: flex; flex-wrap: wrap; gap: 0.4rem; border: 0; } .indice a { border: 1px solid var(--linha); border-radius: 999px; padding: 0.3rem 0.85rem; margin: 0; background: var(--superficie); } }
 
   .prosa { font-size: 1.08rem; line-height: 1.75; color: var(--texto-2); }
-  .prosa :global(h2) { font-size: clamp(1.6rem, 3vw, 2.1rem); font-stretch: 88%; color: var(--texto); margin: 3.5rem 0 1rem; scroll-margin-top: 6rem; }
+  .prosa :global(h2) { font-size: clamp(2rem, 3.6vw, 2.5rem); color: var(--texto); margin: 3.5rem 0 1rem; scroll-margin-top: 6rem; }
   .prosa :global(h2:first-child) { margin-top: 0; }
-  .prosa :global(h3) { font-size: 1.2rem; color: var(--texto); margin: 2.25rem 0 0.6rem; }
+  .prosa :global(h3) { font-size: 1.2rem; color: var(--acento-forte); margin: 2.25rem 0 0.6rem; }
   .prosa :global(p) { margin: 0 0 1rem; }
   .prosa :global(ul) { margin: 0 0 1.25rem; padding-left: 1.2rem; display: grid; gap: 0.55rem; }
   .prosa :global(li::marker) { color: var(--acento); }

@@ -7,7 +7,7 @@ Site 100% estático, sem JavaScript no navegador, gerado com **Astro** e servido
 ## Tecnologias
 
 - [Astro 7](https://astro.build): páginas e estudos de caso em Markdown (content collections com schema validado)
-- CSS próprio, sem framework; fonte Instrument Sans auto-hospedada
+- CSS próprio, sem framework; fontes Instrument Serif, Instrument Sans e JetBrains Mono auto-hospedadas
 - Imagens otimizadas no build (AVIF e WebP)
 - Docker em dois estágios: build em `node:24-alpine`, publicação em `nginx:1.29-alpine` com `/healthz`
 - Deploy contínuo no Coolify, atrás do Cloudflare

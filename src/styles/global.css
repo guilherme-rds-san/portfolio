@@ -1,36 +1,44 @@
 @import '@fontsource-variable/instrument-sans/wdth.css';
+@import '@fontsource/instrument-serif/latin-400.css';
+@import '@fontsource/instrument-serif/latin-400-italic.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
 
+/*
+  Visual v4 (01/12/2026): base da versão feita no Lovable, que o dono aprovou,
+  trazida para o Astro estático. Ardósia escura + azul-aço; serifa só em títulos.
+*/
 :root {
   color-scheme: dark;
 
-  /* Grafite azulado: base escura, mas não preta */
-  --fundo: #0f131c;
-  --fundo-2: #141925;
-  --superficie: #1a2030;
-  --superficie-2: #212839;
-  --linha: #2a3244;
-  --linha-forte: #3a445a;
-  --texto: #eef1f7;
-  --texto-2: #a3adc2;
-  --texto-3: #7d889e;
+  --fundo: oklch(0.158 0.011 250);
+  --fundo-2: oklch(0.178 0.012 250);
+  --superficie: oklch(0.198 0.013 250);
+  --superficie-2: oklch(0.23 0.016 250);
+  --linha: oklch(1 0 0 / 0.09);
+  --linha-forte: oklch(1 0 0 / 0.16);
+  --texto: oklch(0.95 0.006 250);
+  --texto-2: oklch(0.78 0.016 250);
+  --texto-3: oklch(0.68 0.016 250);
 
-  /* Um único destaque: azul-lavanda */
-  --acento: #a5b4ff;
-  --acento-forte: #c3ccff;
-  --acento-fundo: rgb(165 180 255 / 0.1);
-  --acento-borda: rgb(165 180 255 / 0.35);
+  --acento: oklch(0.74 0.095 236);
+  --acento-forte: oklch(0.83 0.08 236);
+  --acento-tinta: oklch(0.2 0.045 240);
+  --acento-fundo: oklch(0.74 0.095 236 / 0.1);
+  --acento-borda: oklch(0.74 0.095 236 / 0.38);
 
   --fonte: 'Instrument Sans Variable', 'Segoe UI', system-ui, sans-serif;
+  --serifa: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
 
-  --largura: 1200px;
+  --largura: 1180px;
   --respiro: clamp(1.25rem, 4vw, 2.5rem);
-  --raio: 10px;
-  --raio-p: 6px;
+  --raio: 14px;
+  --raio-p: 8px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
@@ -44,28 +52,23 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4 {
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  margin: 0;
-  font-weight: 600;
-  text-wrap: balance;
-}
+h1, h2, h3, h4 { margin: 0; line-height: 1.1; text-wrap: balance; }
+h1, h2 { font-family: var(--serifa); font-weight: 400; letter-spacing: -0.01em; }
+h3, h4 { font-weight: 600; letter-spacing: -0.01em; }
 p { margin: 0; text-wrap: pretty; }
 img { display: block; max-width: 100%; height: auto; }
 
 a { color: var(--acento); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-a:hover { color: var(--acento-forte); text-decoration-thickness: 2px; }
+a:hover { color: var(--acento-forte); }
 
-:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; border-radius: 3px; }
-::selection { background: var(--acento); color: var(--fundo); }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--acento); color: var(--acento-tinta); }
 
 code {
-  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
-  font-size: 0.86em;
+  font-family: var(--mono);
+  font-size: 0.84em;
   background: var(--superficie-2);
-  border: 1px solid var(--linha);
-  padding: 0.05em 0.35em;
+  padding: 0.08em 0.35em;
   border-radius: 4px;
 }
 
@@ -73,53 +76,45 @@ code {
 
 .pular {
   position: absolute; left: 1rem; top: -4rem; z-index: 100;
-  background: var(--acento); color: var(--fundo); padding: 0.6rem 1rem; border-radius: var(--raio-p); font-weight: 600;
+  background: var(--acento); color: var(--acento-tinta); padding: 0.6rem 1rem; border-radius: var(--raio-p); font-weight: 600;
 }
 .pular:focus { top: 1rem; }
 
 /* Pendências: aparecem marcadas até serem preenchidas */
 mark.pendente {
-  background: rgb(255 196 0 / 0.14);
-  color: #ffd66b;
-  border: 1px dashed rgb(255 196 0 / 0.6);
-  border-radius: 4px;
-  padding: 0.05em 0.4em;
-  font-size: 0.9em;
-  font-weight: 500;
-  letter-spacing: 0;
+  background: rgb(255 196 0 / 0.14); color: #ffd66b;
+  border: 1px dashed rgb(255 196 0 / 0.6); border-radius: 4px;
+  padding: 0.05em 0.4em; font-size: 0.9em; font-weight: 500;
 }
 
 /* Botões */
 .botao {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
-  min-height: 48px; padding: 0.7rem 1.35rem;
-  border-radius: var(--raio-p);
-  font-weight: 600; font-size: 1rem; letter-spacing: -0.005em;
+  min-height: 48px; padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 600; font-size: 1rem;
   text-decoration: none;
-  background: var(--acento); color: #0f131c;
+  background: var(--acento); color: var(--acento-tinta);
   border: 1px solid var(--acento);
-  transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
 }
-.botao:hover { background: var(--acento-forte); border-color: var(--acento-forte); color: #0f131c; text-decoration: none; }
-.botao:active { transform: translateY(1px); }
+.botao:hover { background: var(--acento-forte); border-color: var(--acento-forte); color: var(--acento-tinta); }
 .botao.contorno { background: transparent; color: var(--texto); border-color: var(--linha-forte); }
 .botao.contorno:hover { border-color: var(--acento); color: var(--acento-forte); }
 .botao svg { width: 1.1em; height: 1.1em; flex: none; }
 
 /* Seções */
-.secao { padding-block: clamp(4.5rem, 10vw, 8rem); }
-.secao + .secao { border-top: 1px solid var(--linha); }
-.secao-cabeca { display: grid; gap: 1rem; align-content: start; margin-bottom: clamp(2.25rem, 5vw, 3.5rem); max-width: 48rem; }
-.secao-cabeca .rotulo { color: var(--acento); font-weight: 600; font-size: 1rem; }
-.secao-cabeca h2 { font-size: clamp(2.1rem, 4.6vw, 3.25rem); font-stretch: 88%; }
-.secao-cabeca p:not(.rotulo) { color: var(--texto-2); font-size: 1.125rem; }
+.secao { padding-block: clamp(4.5rem, 10vw, 7.5rem); border-top: 1px solid var(--linha); }
+.secao-cabeca { display: grid; gap: 1rem; align-content: start; margin-bottom: clamp(2.5rem, 5vw, 3.75rem); max-width: 46rem; }
+.secao-cabeca h2 { font-size: clamp(2.5rem, 5.4vw, 3.6rem); }
+.secao-cabeca p { color: var(--texto-2); font-size: 1.125rem; }
+.rotulo { color: var(--acento); font-weight: 600; font-size: 0.98rem; }
 
-/* Etiquetas de tecnologia */
+/* Etiquetas de tecnologia (nomes técnicos: fonte mono) */
 .etiquetas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .etiquetas li {
-  font-size: 0.86rem; line-height: 1.4; color: var(--texto-2);
-  background: var(--superficie-2); border: 1px solid var(--linha);
-  border-radius: 999px; padding: 0.2rem 0.7rem;
+  font-family: var(--mono); font-size: 0.78rem; line-height: 1.5; color: var(--texto-2);
+  border: 1px solid var(--linha-forte); border-radius: 6px; padding: 0.15rem 0.5rem;
 }
 
 .sr-only {

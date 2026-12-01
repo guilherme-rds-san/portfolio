@@ -27,7 +27,7 @@ const links = [
 <style>
   .cabecalho {
     position: sticky; top: 0; z-index: 30;
-    background: rgb(15 19 28 / 0.82);
+    background: oklch(0.158 0.011 250 / 0.78);
     backdrop-filter: blur(10px) saturate(1.2);
     border-bottom: 1px solid var(--linha);
   }
@@ -36,7 +36,7 @@ const links = [
   .marca:hover { color: var(--texto); text-decoration: none; }
   .sigla {
     display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 8px;
-    background: var(--acento); color: #0f131c; font-size: 0.9rem; font-weight: 700; font-stretch: 85%;
+    background: var(--acento); color: var(--acento-tinta); font-family: var(--serifa); font-size: 1.05rem; font-weight: 400;
   }
   ul { display: flex; align-items: center; gap: 0.15rem; list-style: none; margin: 0; padding: 0; }
   nav a {
@@ -44,8 +44,9 @@ const links = [
     color: var(--texto-2); text-decoration: none; font-weight: 500; font-size: 0.97rem; border-radius: var(--raio-p);
   }
   nav a:hover { color: var(--texto); background: var(--superficie); }
-  nav a.contato { color: #0f131c; background: var(--acento); margin-left: 0.5rem; font-weight: 600; }
-  nav a.contato:hover { background: var(--acento-forte); color: #0f131c; }
+  nav a.contato { color: var(--acento-tinta); background: var(--acento); margin-left: 0.5rem; font-weight: 600; border-radius: 999px; padding: 0 1.1rem; }
+  nav a.contato:hover { background: var(--acento-forte); color: var(--acento-tinta); }
   @media (max-width: 880px) { .link { display: none; } }
-  @media (max-width: 360px) { .nome { display: none; } }
+  nav a.contato { white-space: nowrap; }
+  @media (max-width: 440px) { .nome { display: none; } }
 </style>

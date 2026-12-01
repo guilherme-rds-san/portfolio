@@ -1,9 +1,17 @@
 ---
-// Elemento principal do topo: as camadas em que atuo, montadas uma única vez ao carregar.
-import { camadas } from '../conteudo/perfil';
+// Cartão do topo: foto + as camadas em que atuo, montadas uma única vez ao carregar.
+import { Picture } from 'astro:assets';
+import foto from '../assets/perfil.jpg';
+import { perfil, camadas } from '../conteudo/perfil';
 ---
-<figure class="camadas">
-  <figcaption>Onde atuo, da interface à rede</figcaption>
+<figure class="cartao">
+  <figcaption class="quem">
+    <Picture src={foto} alt={`Foto de ${perfil.nome}`} widths={[72, 144]} sizes="72px" formats={['avif', 'webp']} loading="eager" fetchpriority="high" class="foto" />
+    <span>
+      <strong>{perfil.nome}</strong>
+      <span>Onde atuo, da interface à rede</span>
+    </span>
+  </figcaption>
   <ol>
     {camadas.map((c, i) => (
       <li style={`--i:${i}`}>
@@ -15,35 +23,41 @@ import { camadas } from '../conteudo/perfil';
 </figure>
 
 <style>
-  .camadas {
-    margin: 0; padding: 1.5rem; border-radius: 16px;
-    background: linear-gradient(180deg, var(--superficie) 0%, var(--fundo-2) 100%);
-    border: 1px solid var(--linha);
-    box-shadow: 0 30px 80px -40px rgb(0 0 0 / 0.8);
+  .cartao {
+    margin: 0; padding: 1.25rem; border-radius: 20px;
+    background: color-mix(in oklab, var(--superficie) 78%, transparent);
+    border: 1px solid var(--linha-forte);
+    box-shadow: 0 40px 90px -50px oklch(0.74 0.095 236 / 0.35);
   }
-  figcaption { color: var(--texto-3); font-size: 0.92rem; font-weight: 500; margin-bottom: 1rem; }
-  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; position: relative; }
+  .quem {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 0.25rem 0.25rem 1.15rem; margin-bottom: 1rem; border-bottom: 1px solid var(--linha);
+  }
+  .quem :global(.foto) { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; flex: none; }
+  .quem strong { display: block; font-weight: 600; font-size: 1.02rem; }
+  .quem span span { display: block; color: var(--texto-3); font-size: 0.92rem; }
+
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; position: relative; }
   ol::before {
-    content: ''; position: absolute; left: 1.05rem; top: 1.2rem; bottom: 1.2rem; width: 2px;
-    background: linear-gradient(var(--acento), rgb(165 180 255 / 0.15));
+    content: ''; position: absolute; left: 1.05rem; top: 1.3rem; bottom: 1.3rem; width: 2px;
+    background: linear-gradient(var(--acento), oklch(0.74 0.095 236 / 0.12));
   }
   li {
-    position: relative; display: grid; gap: 0.1rem;
-    padding: 0.85rem 1rem 0.85rem 2.6rem;
-    background: var(--superficie-2); border: 1px solid var(--linha); border-radius: var(--raio);
-    margin-left: calc(var(--i) * 0.9rem);
+    position: relative; display: grid; gap: 0.05rem;
+    padding: 0.75rem 1rem 0.75rem 2.6rem;
+    background: var(--fundo-2); border: 1px solid var(--linha); border-radius: 10px;
   }
   li::before {
     content: ''; position: absolute; left: 0.75rem; top: 50%; width: 0.65rem; height: 0.65rem; margin-top: -0.325rem;
     border-radius: 50%; background: var(--fundo); border: 2px solid var(--acento);
   }
-  li:first-child { border-color: var(--acento-borda); background: linear-gradient(90deg, var(--acento-fundo), var(--superficie-2)); }
+  li:first-child { border-color: var(--acento-borda); background: linear-gradient(90deg, var(--acento-fundo), var(--fundo-2)); }
   li:first-child::before { background: var(--acento); }
-  .nome { font-weight: 600; font-size: 1.05rem; font-stretch: 92%; }
-  .itens { color: var(--texto-2); font-size: 0.92rem; }
-  @media (max-width: 520px) { li { margin-left: 0; } }
+  .nome { font-weight: 600; font-size: 1rem; }
+  .itens { color: var(--texto-2); font-size: 0.9rem; }
+
   @media (prefers-reduced-motion: no-preference) {
-    li { animation: entra 0.6s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(0.15s + (4 - var(--i)) * 90ms); }
-    @keyframes entra { from { opacity: 0; transform: translateY(14px); } }
+    li { animation: entra 0.6s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(0.2s + (4 - var(--i)) * 90ms); }
+    @keyframes entra { from { opacity: 0; transform: translateY(12px); } }
   }
 </style>
