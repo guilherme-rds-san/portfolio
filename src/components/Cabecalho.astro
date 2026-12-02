@@ -1,6 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import logo from '../assets/logo.png';
+import logo from '../assets/logo-gr.svg';
 import { perfil } from '../conteudo/perfil';
 const caminho = Astro.url.pathname;
 const naHome = caminho === '/' || caminho === '';
@@ -19,7 +18,7 @@ const fixo = caminho.startsWith('/projetos/') ? 'projetos' : '';
 <header class="cabecalho">
   <div class="conteiner barra">
     <a class="marca" href="/" aria-label={`${perfil.nome}, página inicial`}>
-      <Image src={logo} alt="" widths={[48, 96, 144]} sizes="48px" class="logo" loading="eager" />
+      <img src={logo.src} alt="" width="54" height="48" class="logo" />
       <span class="nome">{perfil.nomeCurto}</span>
     </a>
     <nav aria-label="Seções">
@@ -60,7 +59,7 @@ const fixo = caminho.startsWith('/projetos/') ? 'projetos' : '';
   .barra { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
   .marca { display: inline-flex; align-items: center; gap: 0.7rem; min-height: 44px; color: var(--texto); text-decoration: none; font-weight: 600; font-size: 1.05rem; }
   .marca:hover { color: var(--texto); text-decoration: none; }
-  .marca :global(.logo) { width: 2.75rem; height: 2.75rem; flex: none; filter: drop-shadow(0 0 10px oklch(0.74 0.095 236 / 0.35)); }
+  .logo { width: auto; height: 2.6rem; flex: none; }
   ul { display: flex; align-items: center; gap: 0.15rem; list-style: none; margin: 0; padding: 0; }
   nav a {
     position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.8rem;
