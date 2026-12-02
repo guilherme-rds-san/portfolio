@@ -4,6 +4,8 @@ import Base from '../layouts/Base.astro';
 import Camadas from '../components/Camadas.astro';
 import Texto from '../components/Texto.astro';
 import Icone from '../components/Icone.astro';
+import { Picture } from 'astro:assets';
+import foto from '../assets/perfil.jpg';
 import {
   perfil, fatos, empresa, servicos, etapas, habilidades, experiencias,
   formacao, certificacoes, validacaoCertificados, cursos, idiomas,
@@ -106,12 +108,15 @@ const contatos = [
 
   <!-- Sobre -->
   <section class="secao" id="sobre" aria-labelledby="t-sobre">
-    <div class="conteiner cabeca-dupla sobre">
+    <div class="conteiner sobre">
+      <figure class="retrato">
+        <Picture src={foto} alt={`Foto de ${perfil.nome}`} widths={[360, 540, 720, 900]} sizes="(min-width: 960px) 420px, 90vw" formats={['avif', 'webp']} />
+      </figure>
       <div>
         <p class="rotulo">Sobre</p>
         <h2 id="t-sobre">Desenvolvimento com os pés na infraestrutura</h2>
+        <div class="sobre-texto">{perfil.sobre.map((p) => <p>{p}</p>)}</div>
       </div>
-      <div class="sobre-texto">{perfil.sobre.map((p) => <p>{p}</p>)}</div>
     </div>
   </section>
 
@@ -219,7 +224,7 @@ const contatos = [
   .topo-grade { display: grid; gap: clamp(2.75rem, 6vw, 4.5rem); align-items: center; }
   @media (min-width: 980px) { .topo-grade { grid-template-columns: 1.15fr 1fr; } }
 
-  h1 { font-size: clamp(3.2rem, 8vw, 5.3rem); line-height: 0.98; }
+  h1 { font-size: clamp(3.2rem, 7vw, 6rem); line-height: 0.98; }
   .papel { display: block; margin-top: 0.8rem; font-style: italic; font-size: 0.5em; line-height: 1.15; color: var(--texto-2); }
   .chamada { margin-top: 2rem; font-size: clamp(1.25rem, 2.2vw, 1.5rem); line-height: 1.4; max-width: 32rem; font-weight: 500; }
   .apresentacao { margin-top: 1rem; color: var(--texto-2); max-width: 34rem; }
@@ -305,8 +310,12 @@ const contatos = [
   .projeto:hover .abrir { background: var(--acento); border-color: var(--acento); color: var(--acento-tinta); }
 
   /* Sobre */
-  .sobre { align-items: start; margin-bottom: 0; }
-  .sobre-texto { display: grid; gap: 1.15rem; color: var(--texto-2); font-size: 1.1rem; }
+  .sobre { display: grid; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+  @media (min-width: 960px) { .sobre { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); } }
+  .sobre h2 { margin-top: 0.85rem; font-size: clamp(2.5rem, 5.4vw, 3.6rem); }
+  .retrato { margin: 0; max-width: 440px; border-radius: 24px; overflow: hidden; border: 1px solid var(--linha-forte); box-shadow: 0 40px 90px -50px oklch(0.74 0.095 236 / 0.35); }
+  .retrato :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
+  .sobre-texto { display: grid; gap: 1.15rem; margin-top: 1.75rem; color: var(--texto-2); font-size: 1.1rem; max-width: 40rem; }
 
   /* Habilidades */
   .hab-grade { display: grid; gap: 1rem; align-items: start; }

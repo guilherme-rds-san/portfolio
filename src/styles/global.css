@@ -30,8 +30,8 @@
   --serifa: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
 
-  --largura: 1180px;
-  --respiro: clamp(1.25rem, 4vw, 2.5rem);
+  --largura: 1320px;
+  --respiro: clamp(1.25rem, 4vw, 3rem);
   --raio: 14px;
   --raio-p: 8px;
 }
