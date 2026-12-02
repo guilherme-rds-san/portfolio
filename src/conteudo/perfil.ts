@@ -87,6 +87,32 @@ export const etapas = [
   { titulo: 'Publicação e suporte', texto: 'Coloco no ar, com domínio, HTTPS e cópias de segurança, e sigo acompanhando.' },
 ];
 
+// Vitrine de modelos (exemplos fictícios publicados em modelos.techgrb.com) e sites já entregues.
+export const vitrine = {
+  titulo: 'Veja como pode ficar o seu site',
+  texto:
+    'Estes são exemplos criados para ramos diferentes, com empresas e dados fictícios. Eles são só o ponto de partida: cores, textos, fotos, seções e funções seguem o que o seu negócio precisa.',
+  personalizacao: [
+    'Sua marca: logo, cores, fontes e fotos reais do seu negócio',
+    'As seções que fazem sentido para você, na ordem que você quiser',
+    'Painel para você mesmo editar textos, fotos e horários, se precisar',
+    'Botão de WhatsApp, mapa, formulário, avaliações e redes sociais',
+    'Domínio próprio, HTTPS e otimização para o Google',
+  ],
+};
+
+export const modelos = [
+  { id: 'automotivo', nome: 'Pneu Forte', ramo: 'Borracharia e auto center', url: 'https://modelos.techgrb.com/automotivo/', estilo: 'Forte e direto, com chamada para atendimento rápido' },
+  { id: 'comercio', nome: 'Mercado Bom Preço', ramo: 'Mercado e hortifrúti', url: 'https://modelos.techgrb.com/comercio/', estilo: 'Colorido e próximo, com ofertas e entrega no bairro' },
+  { id: 'saude-beleza', nome: 'Studio Aurora', ramo: 'Salão de beleza e estética', url: 'https://modelos.techgrb.com/saude-beleza/', estilo: 'Elegante e acolhedor, com serviços e horário marcado' },
+  { id: 'servicos', nome: 'Volt Reparos', ramo: 'Eletricista e manutenção', url: 'https://modelos.techgrb.com/servicos/', estilo: 'Técnico e confiável, com orçamento por escrito' },
+] as const;
+
+// Sites reais publicados (com autorização do cliente).
+export const entregues = [
+  { id: 'razoes', nome: 'Espaço Razões', ramo: 'Terapias integrativas', url: 'https://razoes.techgrb.com/', texto: 'Site sob medida com as terapias, a profissional, o espaço, perguntas frequentes e agendamento pelo WhatsApp.' },
+] as const;
+
 // Habilidades, com desenvolvimento em primeiro lugar.
 export const habilidades = [
   {

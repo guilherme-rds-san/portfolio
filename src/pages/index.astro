@@ -6,8 +6,14 @@ import Texto from '../components/Texto.astro';
 import Icone from '../components/Icone.astro';
 import { Picture } from 'astro:assets';
 import foto from '../assets/perfil.jpg';
+import imgAutomotivo from '../assets/modelos/automotivo.jpg';
+import imgComercio from '../assets/modelos/comercio.jpg';
+import imgSaude from '../assets/modelos/saude-beleza.jpg';
+import imgServicos from '../assets/modelos/servicos.jpg';
+import imgRazoes from '../assets/modelos/razoes.jpg';
+const imagens: Record<string, ImageMetadata> = { automotivo: imgAutomotivo, comercio: imgComercio, 'saude-beleza': imgSaude, servicos: imgServicos, razoes: imgRazoes };
 import {
-  perfil, fatos, empresa, servicos, etapas, habilidades, experiencias,
+  perfil, fatos, empresa, servicos, etapas, habilidades, experiencias, vitrine, modelos, entregues,
   formacao, certificacoes, validacaoCertificados, cursos, idiomas,
 } from '../conteudo/perfil';
 
@@ -74,6 +80,53 @@ const contatos = [
           <a class="botao" href="#contato">Solicitar orçamento</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Modelos -->
+  <section class="secao" id="modelos" aria-labelledby="t-modelos">
+    <div class="conteiner">
+      <div class="cabeca-dupla">
+        <div>
+          <p class="rotulo">Modelos de site</p>
+          <h2 id="t-modelos">{vitrine.titulo}</h2>
+        </div>
+        <p>{vitrine.texto}</p>
+      </div>
+      <ul class="modelos">
+        {modelos.map((m) => (
+          <li class="modelo">
+            <a href={m.url} target="_blank" rel="noopener">
+              <span class="tela"><Picture src={imagens[m.id]} alt={`Página inicial do modelo ${m.nome}, ${m.ramo.toLowerCase()}`} widths={[480, 720, 960]} sizes="(min-width: 900px) 45vw, 92vw" formats={['avif', 'webp']} /></span>
+              <span class="modelo-info">
+                <span class="ramo">{m.ramo}</span>
+                <strong>{m.nome}</strong>
+                <span class="estilo">{m.estilo}</span>
+                <span class="abrir-modelo">Abrir o modelo <Icone nome="externo" /></span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="sob-medida">
+        <div>
+          <h3>Tudo segue o que o seu negócio precisa</h3>
+          <p>Escolha um modelo como ponto de partida ou comece do zero. Nada é fixo.</p>
+          <a class="botao" href="#contato">Quero um site assim</a>
+        </div>
+        <ul>{vitrine.personalizacao.map((p) => <li>{p}</li>)}</ul>
+      </div>
+      {entregues.map((e) => (
+        <a class="entregue" href={e.url} target="_blank" rel="noopener">
+          <span class="tela"><Picture src={imagens[e.id]} alt={`Página inicial do site ${e.nome}`} widths={[480, 720, 960]} sizes="(min-width: 900px) 40vw, 92vw" formats={['avif', 'webp']} /></span>
+          <span class="entregue-info">
+            <span class="ramo">Site no ar, feito sob medida</span>
+            <strong>{e.nome}</strong>
+            <span class="estilo">{e.ramo}. {e.texto}</span>
+            <span class="abrir-modelo">Visitar o site <Icone nome="externo" /></span>
+          </span>
+        </a>
+      ))}
     </div>
   </section>
 
@@ -286,6 +339,33 @@ const contatos = [
   .processo strong { font-size: 0.98rem; }
   .processo li p { color: var(--texto-2); font-size: 0.9rem; line-height: 1.5; }
   .processo .botao { align-self: flex-start; }
+
+
+  /* Modelos */
+  .modelos { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+  @media (min-width: 820px) { .modelos { grid-template-columns: 1fr 1fr; } }
+  .modelo a, .entregue { display: grid; color: inherit; text-decoration: none; border-radius: var(--raio); overflow: hidden; background: var(--superficie); border: 1px solid var(--linha); transition: border-color 0.15s; }
+  .modelo a:hover, .entregue:hover { border-color: var(--acento-borda); }
+  .tela { display: block; aspect-ratio: 1440 / 860; overflow: hidden; background: var(--fundo-2); border-bottom: 1px solid var(--linha); }
+  .tela :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.4s; }
+  .modelo a:hover .tela :global(img), .entregue:hover .tela :global(img) { transform: scale(1.02); }
+  .modelo-info, .entregue-info { display: grid; gap: 0.3rem; padding: 1.25rem 1.4rem 1.4rem; }
+  .ramo { color: var(--acento); font-weight: 600; font-size: 0.9rem; }
+  .modelo-info strong, .entregue-info strong { font-size: 1.25rem; }
+  .estilo { color: var(--texto-2); font-size: 0.97rem; }
+  .abrir-modelo { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.5rem; font-weight: 600; color: var(--acento-forte); min-height: 32px; }
+  .abrir-modelo :global(svg) { width: 1rem; height: 1rem; }
+
+  .sob-medida { display: grid; gap: 1.5rem 3rem; margin-top: 1.25rem; padding: clamp(1.5rem, 4vw, 2.25rem); border-radius: var(--raio); border: 1px dashed var(--acento-borda); background: var(--acento-fundo); }
+  @media (min-width: 900px) { .sob-medida { grid-template-columns: 0.9fr 1.1fr; align-items: center; } }
+  .sob-medida h3 { font-family: var(--serifa); font-weight: 400; font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.1; }
+  .sob-medida p { margin: 0.6rem 0 1.25rem; color: var(--texto-2); }
+  .sob-medida ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.65rem; }
+  .sob-medida li { position: relative; padding-left: 1.6rem; }
+  .sob-medida li::before { content: ''; position: absolute; left: 0.2rem; top: 0.55em; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--acento); }
+
+  .entregue { margin-top: 1.25rem; }
+  @media (min-width: 820px) { .entregue { grid-template-columns: 1.1fr 0.9fr; } .entregue .tela { border-bottom: 0; border-right: 1px solid var(--linha); } .entregue-info { align-content: center; padding: 2rem; } }
 
   /* Projetos */
   .projetos { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
