@@ -2,7 +2,7 @@
 
 Site do meu portfólio e da TechGRB, publicado em **[techgrb.com](https://techgrb.com)**.
 
-Site 100% estático (o único JavaScript é o destaque do índice nos estudos de caso), gerado com **Astro** e servido por **nginx** num container Docker.
+Site 100% estático (o único JavaScript destaca no menu e no índice a seção que está sendo lida), gerado com **Astro** e servido por **nginx** num container Docker.
 
 ## Tecnologias
 

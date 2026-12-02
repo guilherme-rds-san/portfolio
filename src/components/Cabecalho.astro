@@ -1,13 +1,18 @@
 ---
 import { perfil } from '../conteudo/perfil';
-const naHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
+const caminho = Astro.url.pathname;
+const naHome = caminho === '/' || caminho === '';
 const base = naHome ? '' : '/';
+// Mesma ordem das seções na página
 const links = [
   ['servicos', 'Serviços'],
   ['projetos', 'Projetos'],
+  ['sobre', 'Sobre'],
   ['habilidades', 'Habilidades'],
   ['experiencia', 'Experiência'],
 ];
+// Nas páginas de estudo de caso, "Projetos" fica marcado
+const fixo = caminho.startsWith('/projetos/') ? 'projetos' : '';
 ---
 <header class="cabecalho">
   <div class="conteiner barra">
@@ -17,12 +22,31 @@ const links = [
     </a>
     <nav aria-label="Seções">
       <ul>
-        {links.map(([id, rotulo]) => <li class="link"><a href={`${base}#${id}`}>{rotulo}</a></li>)}
+        {links.map(([id, rotulo]) => (
+          <li class="link"><a href={`${base}#${id}`} data-secao={id} aria-current={id === fixo ? 'page' : undefined}>{rotulo}</a></li>
+        ))}
         <li><a class="contato" href={`${base}#contato`}>Fale comigo</a></li>
       </ul>
     </nav>
   </div>
 </header>
+
+{naHome && (
+  <script>
+    // Destaca no menu a seção que está na tela (só na página inicial).
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.cabecalho a[data-secao]')];
+    const secoes = [...document.querySelectorAll<HTMLElement>('main section[id]')];
+    function marcar() {
+      const linha = 120;
+      let atual = '';
+      for (const s of secoes) if (s.getBoundingClientRect().top <= linha) atual = s.id;
+      links.forEach((a) => (a.dataset.secao === atual ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+    }
+    addEventListener('scroll', marcar, { passive: true });
+    addEventListener('resize', marcar);
+    marcar();
+  </script>
+)}
 
 <style>
   .cabecalho {
@@ -40,13 +64,18 @@ const links = [
   }
   ul { display: flex; align-items: center; gap: 0.15rem; list-style: none; margin: 0; padding: 0; }
   nav a {
-    display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.8rem;
+    position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.8rem;
     color: var(--texto-2); text-decoration: none; font-weight: 500; font-size: 0.97rem; border-radius: var(--raio-p);
+    transition: color 0.15s;
   }
   nav a:hover { color: var(--texto); background: var(--superficie); }
-  nav a.contato { color: var(--acento-tinta); background: var(--acento); margin-left: 0.5rem; font-weight: 600; border-radius: 999px; padding: 0 1.1rem; }
+  /* Seção atual: texto em destaque e um traço embaixo */
+  nav a[aria-current] { color: var(--acento-forte); }
+  nav a[aria-current]::after {
+    content: ''; position: absolute; left: 0.8rem; right: 0.8rem; bottom: 6px; height: 2px; border-radius: 2px; background: var(--acento);
+  }
+  nav a.contato { color: var(--acento-tinta); background: var(--acento); margin-left: 0.5rem; font-weight: 600; border-radius: 999px; padding: 0 1.1rem; white-space: nowrap; }
   nav a.contato:hover { background: var(--acento-forte); color: var(--acento-tinta); }
-  @media (max-width: 880px) { .link { display: none; } }
-  nav a.contato { white-space: nowrap; }
+  @media (max-width: 960px) { .link { display: none; } }
   @media (max-width: 440px) { .nome { display: none; } }
 </style>
