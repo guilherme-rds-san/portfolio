@@ -1,7 +1,7 @@
 ---
 ordem: 3
-titulo: Portal Cativo Wi-Fi com Captação de Leads e LGPD
-resumo: Portal cativo externo para redes Wi-Fi UniFi, usado em eventos e locais públicos. Ele libera o acesso depois de um cadastro rápido, guarda os registros exigidos por lei e envia os contatos ao CRM.
+titulo: Hotspot Wi-Fi com Captação de Leads e LGPD
+resumo: Hotspot com página de acesso própria para redes Wi-Fi UniFi, usado em eventos e locais públicos. Ele libera o acesso depois de um cadastro rápido, guarda os registros exigidos por lei e envia os contatos ao CRM.
 papel: "Projeto individual: reescrita completa da versão anterior, com arquitetura, desenvolvimento, implantação e operação"
 periodo: Outubro de 2026 (versão 2)
 stack:
@@ -13,7 +13,7 @@ stack:
   - "API do controller UniFi"
   - "Nginx"
   - "nftables"
-area: Portal web em TypeScript
+area: Hotspot web em TypeScript
 ---
 
 ## Contexto
@@ -28,13 +28,13 @@ A primeira versão funcionava, mas tinha quatro problemas:
 ## O problema
 
 - **Cumprir a LGPD** (transparência, consentimento, direitos do titular) e o **Marco Civil** (guarda dos registros de conexão), ao mesmo tempo.
-- **Proteger o painel administrativo**, que convive com um portal aberto a qualquer visitante.
+- **Proteger o painel administrativo**, que convive com uma página de acesso aberta a qualquer visitante.
 - **Contornar o atraso do controller.** O controller Wi-Fi demora a enxergar aparelhos recém-conectados.
 - **Entregar os contatos ao CRM** sem duplicar nem perder nenhum.
 
 ## A solução
 
-### Portal
+### Página de acesso
 
 Cadastro com quatro campos, termos e política de privacidade em janela e liberação do aparelho no controller UniFi.
 
@@ -58,7 +58,7 @@ Histórico de IPs de cada conexão, coletado a cada minuto no controller, para i
 
 ### Dois planos separados
 
-O portal público e o painel atendem em portas diferentes, e o painel só é acessível pelas redes de gerência. O Nginx sempre sobrescreve um cabeçalho que identifica o plano, e a aplicação confere esse cabeçalho e a lista de redes.
+A página de acesso pública e o painel atendem em portas diferentes, e o painel só é acessível pelas redes de gerência. O Nginx sempre sobrescreve um cabeçalho que identifica o plano, e a aplicação confere esse cabeçalho e a lista de redes.
 
 ### Registros imutáveis no banco
 

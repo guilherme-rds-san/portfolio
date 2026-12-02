@@ -133,7 +133,7 @@ export const experiencias = [
       { cargo: 'Estagiário de Redes', periodo: 'Jul. 2024 – mar. 2025' },
     ],
     itens: [
-      'Concepção, desenvolvimento e operação de cinco sistemas internos em produção: plataforma de documentação da rede óptica, aplicativo de campo para técnicos, painel de gerência de equipamentos de clientes com API, sistema de guarda de registros para atendimento a ofícios judiciais e portal de acesso Wi-Fi com LGPD.',
+      'Concepção, desenvolvimento e operação de cinco sistemas internos em produção: plataforma de documentação da rede óptica, aplicativo de campo para técnicos, painel de gerência de equipamentos de clientes com API, sistema de guarda de registros para atendimento a ofícios judiciais e hotspot Wi-Fi com LGPD.',
       'Integrações com o ERP da empresa, com o sistema de monitoramento e com o Telegram para avisos à equipe.',
       'Operação e engenharia da rede: roteadores de borda e núcleo Huawei e MikroTik, OLTs, switches e CGNAT, em uma rede que atende quatro cidades.',
       'Administração do data center: cluster Proxmox, servidores Dell e HP, rotinas de backup e containers dos sistemas internos.',

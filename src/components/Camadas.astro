@@ -39,22 +39,26 @@ import { perfil, camadas } from '../conteudo/perfil';
   .quem span span { display: block; color: var(--texto-3); font-size: 0.92rem; }
   @media (max-width: 420px) { .quem :global(.foto) { width: 72px; height: 72px; } }
 
-  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; position: relative; }
+  /* Trilho contínuo à esquerda, fora dos cartões; os pontos ficam sobre ele */
+  ol { list-style: none; margin: 0; padding: 0 0 0 1.75rem; display: grid; gap: 0.5rem; position: relative; }
   ol::before {
-    content: ''; position: absolute; left: 1.05rem; top: 1.3rem; bottom: 1.3rem; width: 2px;
-    background: linear-gradient(var(--acento), oklch(0.74 0.095 236 / 0.12));
+    content: ''; position: absolute; left: 0.5rem; top: 2.35rem; bottom: 2.35rem; width: 2px; border-radius: 2px;
+    background: linear-gradient(var(--acento), oklch(0.74 0.095 236 / 0.25));
   }
   li {
     position: relative; display: grid; gap: 0.05rem;
-    padding: 0.75rem 1rem 0.75rem 2.6rem;
+    padding: 0.75rem 1rem;
     background: var(--fundo-2); border: 1px solid var(--linha); border-radius: 10px;
   }
   li::before {
-    content: ''; position: absolute; left: 0.75rem; top: 50%; width: 0.65rem; height: 0.65rem; margin-top: -0.325rem;
-    border-radius: 50%; background: var(--fundo); border: 2px solid var(--acento);
+    content: ''; position: absolute; left: calc(-1.25rem - 6px); top: 50%; width: 12px; height: 12px; margin-top: -6px;
+    border-radius: 50%; background: var(--superficie); border: 2px solid var(--acento);
+  }
+  li::after {
+    content: ''; position: absolute; left: calc(-1.25rem + 6px); top: 50%; width: calc(1.25rem - 6px); height: 1px; background: var(--linha-forte);
   }
   li:first-child { border-color: var(--acento-borda); background: linear-gradient(90deg, var(--acento-fundo), var(--fundo-2)); }
-  li:first-child::before { background: var(--acento); }
+  li:first-child::before { background: var(--acento); box-shadow: 0 0 0 4px oklch(0.74 0.095 236 / 0.18); }
   .nome { font-weight: 600; font-size: 1rem; }
   .itens { color: var(--texto-2); font-size: 0.9rem; }
 
