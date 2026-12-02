@@ -49,6 +49,26 @@ const d = projeto.data;
   </article>
 </Base>
 
+<script>
+  // Destaca no índice lateral a seção que está sendo lida (único JS da página).
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.indice a')];
+  const secoes = links
+    .map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+    .filter((h): h is HTMLElement => !!h);
+  function marcar() {
+    const linha = window.innerHeight * 0.3;
+    let atual = 0;
+    secoes.forEach((h, i) => { if (h.getBoundingClientRect().top <= linha) atual = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) atual = secoes.length - 1;
+    links.forEach((a, i) => (i === atual ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+  }
+  if (secoes.length) {
+    addEventListener('scroll', marcar, { passive: true });
+    addEventListener('resize', marcar);
+    marcar();
+  }
+</script>
+
 <style>
   .caso-topo { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2.5rem, 5vw, 3.5rem); border-bottom: 1px solid var(--linha); background: radial-gradient(50rem 22rem at 90% 0%, oklch(0.74 0.095 236 / 0.1), transparent 70%); }
   .voltar a { font-weight: 600; display: inline-flex; min-height: 44px; align-items: center; }
@@ -67,8 +87,10 @@ const d = projeto.data;
   .indice p { font-weight: 600; color: var(--texto-3); font-size: 0.92rem; }
   .indice ol { list-style: none; margin: 0.6rem 0 0; padding: 0; border-left: 1px solid var(--linha-forte); }
   .indice a { display: block; padding: 0.35rem 0 0.35rem 1rem; margin-left: -1px; border-left: 2px solid transparent; color: var(--texto-2); text-decoration: none; }
-  .indice a:hover { border-left-color: var(--acento); color: var(--texto); }
-  @media (max-width: 999px) { .indice ol { display: flex; flex-wrap: wrap; gap: 0.4rem; border: 0; } .indice a { border: 1px solid var(--linha); border-radius: 999px; padding: 0.3rem 0.85rem; margin: 0; background: var(--superficie); } }
+  .indice a { transition: color 0.15s, border-color 0.15s; }
+  .indice a:hover { border-left-color: var(--linha-forte); color: var(--texto); }
+  .indice a[aria-current] { border-left-color: var(--acento); color: var(--acento-forte); font-weight: 600; }
+  @media (max-width: 999px) { .indice ol { display: flex; flex-wrap: wrap; gap: 0.4rem; border: 0; } .indice a { border: 1px solid var(--linha); border-radius: 999px; padding: 0.3rem 0.85rem; margin: 0; background: var(--superficie); } .indice a[aria-current] { border-color: var(--acento-borda); } }
 
   .prosa { font-size: 1.08rem; line-height: 1.75; color: var(--texto-2); }
   .prosa :global(h2) { font-size: clamp(2rem, 3.6vw, 2.5rem); color: var(--texto); margin: 3.5rem 0 1rem; scroll-margin-top: 6rem; }
