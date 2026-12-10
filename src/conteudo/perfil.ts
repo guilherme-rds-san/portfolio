@@ -6,16 +6,16 @@ export const perfil = {
   nome: 'Guilherme Ribeiro dos Santos',
   nomeCurto: 'Guilherme Ribeiro',
   papel: 'Desenvolvedor full-stack e analista de redes',
-  titulo: 'Desenvolvedor full-stack e analista de redes: sites, sistemas, hospedagem e redes para empresas',
+  titulo: 'Desenvolvedor full-stack e analista de redes',
   chamada: 'Desenvolvo sites, sistemas web e a infraestrutura que os mantém no ar.',
   apresentacao:
-    'Sou desenvolvedor full-stack e analista de redes. Pela TechGRB, atendo empresas de todo o Brasil, de forma remota, com sites, sistemas sob medida, hospedagem gerenciada e serviços de redes.',
+    'Sou desenvolvedor full-stack e analista de redes. Desenvolvo aplicações web completas e cuido da infraestrutura em que elas rodam, com atendimento remoto em todo o Brasil.',
   descricao:
-    'Guilherme Ribeiro dos Santos, desenvolvedor full-stack e analista de redes. Pela TechGRB: sites, sistemas web, hospedagem gerenciada e serviços de redes para empresas e provedores de internet, com atendimento remoto em todo o Brasil.',
+    'Guilherme Ribeiro dos Santos, desenvolvedor full-stack e analista de redes: aplicações web, infraestrutura e redes para empresas e provedores de internet, com atendimento remoto em todo o Brasil.',
   sobre: [
     'Comecei na infraestrutura de um provedor de internet por fibra óptica e passei a desenvolver os sistemas de que a equipe precisava. Hoje concebo, desenvolvo e mantenho em produção aplicações web completas: da modelagem do banco de dados à interface, passando pela segurança, pelos testes e pela implantação.',
     'Conhecer a infraestrutura por dentro muda a forma como desenvolvo. Penso desde o início em como o sistema será publicado, protegido, monitorado e mantido, e não só em como ele funciona na minha máquina.',
-    'Pela TechGRB, levo essa mesma forma de trabalhar a empresas e pequenos negócios: sites rápidos, sistemas sob medida, hospedagem com segurança e cópias de segurança incluídas, e redes bem configuradas.',
+    'Levo essa mesma forma de trabalhar a projetos de desenvolvimento e de redes, de forma remota, para empresas e provedores de internet de qualquer cidade.',
   ],
   local: 'Morrinhos, GO, Brasil',
   disponibilidade: 'Atendimento remoto em todo o Brasil',
@@ -43,61 +43,6 @@ export const fatos = [
   { valor: 'Desde 2024', texto: 'em infraestrutura e desenvolvimento' },
   { valor: '3', texto: 'certificações oficiais MikroTik' },
 ];
-
-// Serviços oferecidos pela TechGRB.
-export const empresa = {
-  nome: 'TechGRB',
-  chamada: 'Sites, sistemas, hospedagem e redes para empresas',
-  texto:
-    'A TechGRB é a minha frente de trabalho para empresas, pequenos negócios e provedores de internet. Cuido do projeto inteiro: do desenvolvimento à publicação, com o site ou sistema hospedado, protegido e acompanhado depois da entrega. O atendimento é 100% remoto, para empresas de qualquer cidade do Brasil.',
-};
-
-export const servicos = [
-  {
-    titulo: 'Sites institucionais',
-    texto: 'Site profissional, rápido e otimizado para celular e para o Google, com a identidade da sua empresa, serviços, avaliações, mapa e botão de WhatsApp.',
-    itens: ['Visual sob medida', 'Carregamento rápido', 'Pronto para buscadores'],
-  },
-  {
-    titulo: 'Sites com painel de edição',
-    texto: 'Você mesmo atualiza textos, fotos, serviços e horários por um painel simples, sem depender de ninguém. Inclui formulário de contato protegido contra spam.',
-    itens: ['Painel próprio', 'Formulário de contato', 'Galeria de fotos'],
-  },
-  {
-    titulo: 'Sistemas sob medida',
-    texto: 'Sistemas web para organizar o dia a dia: cadastro de clientes, ordens de serviço, estoque, contas a receber e relatórios, com acesso por perfil de usuário.',
-    itens: ['Feito para o seu processo', 'Acesso por perfil', 'Relatórios'],
-  },
-  {
-    titulo: 'Redes para empresas e provedores',
-    texto: 'Projeto, configuração e suporte remoto de redes, de pequenas empresas a provedores de internet: roteamento BGP e OSPF, MPLS, CGNAT com guarda de registros, PPPoE, IPv6, OLTs, firewall, VPN, monitoramento e cópia de segurança das configurações.',
-    itens: ['Certificado MikroTik (MTCINE)', 'MikroTik e Huawei', 'Serviços para provedores (ISP)'],
-  },
-  {
-    titulo: 'Hospedagem e manutenção',
-    texto: 'Publicação em servidor próprio com certificado de segurança (HTTPS), proteção contra ataques, cópias de segurança e acompanhamento contínuo.',
-    itens: ['HTTPS e proteção', 'Cópias de segurança', 'Suporte'],
-  },
-];
-
-export const etapas = [
-  { titulo: 'Conversa', texto: 'Por chamada de vídeo ou mensagem, entendo o seu negócio, o objetivo do projeto e o que precisa estar pronto primeiro.' },
-  { titulo: 'Proposta', texto: 'Você recebe o escopo, o prazo e o investimento por escrito, sem surpresas.' },
-  { titulo: 'Desenvolvimento', texto: 'Acompanha o andamento por uma versão de prévia e pede ajustes antes de publicar.' },
-  { titulo: 'Publicação e suporte', texto: 'Coloco no ar, com domínio, HTTPS e cópias de segurança, e sigo acompanhando.' },
-];
-
-// Bloco que leva à vitrine de modelos e sistemas (modelos.techgrb.com).
-export const vitrine = {
-  url: 'https://modelos.techgrb.com/',
-  titulo: 'Veja como pode ficar o seu site ou sistema',
-  texto: 'Reuni numa página à parte os modelos de site, o sistema de gestão e os sites já entregues, com empresas e dados fictícios.',
-  itens: [
-    'Modelos de site para borracharia, mercado, salão e eletricista',
-    'Sistema de gestão com ordens de serviço, estoque e fiado',
-    'Site entregue: Espaço Razões',
-  ],
-};
 
 // Habilidades, com desenvolvimento em primeiro lugar.
 export const habilidades = [
@@ -154,12 +99,9 @@ export const experiencias = [
   },
   {
     empresa: 'TechGRB',
-    descricao: 'Sites, sistemas e hospedagem para empresas (projeto próprio)',
-    cargos: [{ cargo: 'Fundador e desenvolvedor', periodo: '2026 – atual' }],
-    itens: [
-      'Plataforma de hospedagem em nuvem com deploy automatizado, HTTPS e proteção na borda.',
-      'Modelos de site estático e de site com painel de edição, e sistema de gestão para pequenos negócios em desenvolvimento.',
-    ],
+    descricao: 'Sites e sistemas para pequenos negócios',
+    cargos: [{ cargo: 'Sócio-fundador', periodo: '2026 – atual' }],
+    itens: [],
   },
   {
     empresa: 'Ponto Info',

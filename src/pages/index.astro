@@ -7,7 +7,7 @@ import Icone from '../components/Icone.astro';
 import { Picture } from 'astro:assets';
 import foto from '../assets/perfil.jpg';
 import {
-  perfil, fatos, empresa, servicos, etapas, habilidades, experiencias, vitrine,
+  perfil, fatos, habilidades, experiencias,
   formacao, certificacoes, validacaoCertificados, cursos, idiomas,
 } from '../conteudo/perfil';
 
@@ -29,8 +29,8 @@ const contatos = [
         <p class="chamada">{perfil.chamada}</p>
         <p class="apresentacao">{perfil.apresentacao}</p>
         <div class="acoes">
-          <a class="botao" href="#servicos">Conhecer os serviços <Icone nome="seta" /></a>
-          <a class="botao contorno" href="#projetos">Ver projetos</a>
+          <a class="botao" href="#projetos">Ver projetos <Icone nome="seta" /></a>
+          <a class="botao contorno" href="#contato">Fale comigo</a>
         </div>
         <p class="local"><Icone nome="local" /><span>{perfil.local}</span><span class="disp"><Texto t={perfil.disponibilidade} /></span></p>
       </div>
@@ -40,57 +40,6 @@ const contatos = [
       <dl class="fatos">
         {fatos.map((f) => <div><dt>{f.valor}</dt><dd>{f.texto}</dd></div>)}
       </dl>
-    </div>
-  </section>
-
-  <!-- Serviços (TechGRB) -->
-  <section class="secao" id="servicos" aria-labelledby="t-servicos">
-    <div class="conteiner">
-      <div class="cabeca-dupla">
-        <div>
-          <p class="rotulo">{empresa.nome}</p>
-          <h2 id="t-servicos">{empresa.chamada}</h2>
-        </div>
-        <p>{empresa.texto}</p>
-      </div>
-      <div class="servicos-grade">
-        {servicos.map((s) => (
-          <article class="servico">
-            <h3>{s.titulo}</h3>
-            <p>{s.texto}</p>
-            <ul class="marcas">{s.itens.map((i) => <li>{i}</li>)}</ul>
-          </article>
-        ))}
-        <div class="processo">
-          <h3>Como trabalho</h3>
-          <ol>
-            {etapas.map((e, i) => (
-              <li>
-                <span class="passo" aria-hidden="true">{i + 1}</span>
-                <div><strong>{e.titulo}</strong><p>{e.texto}</p></div>
-              </li>
-            ))}
-          </ol>
-          <a class="botao" href="#contato">Solicitar orçamento</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Modelos (vitrine completa em modelos.techgrb.com) -->
-  <section class="secao" id="modelos" aria-labelledby="t-modelos">
-    <div class="conteiner">
-      <a class="vitrine" href={vitrine.url}>
-        <span class="vitrine-texto">
-          <span class="rotulo">Modelos e sistemas</span>
-          <span class="vitrine-titulo" id="t-modelos">{vitrine.titulo}</span>
-          <span class="vitrine-desc">{vitrine.texto}</span>
-        </span>
-        <span class="vitrine-itens">
-          {vitrine.itens.map((i) => <span>{i}</span>)}
-          <span class="abrir-modelo">Ver modelos e sistemas <Icone nome="externo" /></span>
-        </span>
-      </a>
     </div>
   </section>
 
@@ -175,7 +124,7 @@ const contatos = [
               <h3>{e.empresa}</h3>
               <p class="exp-desc">{e.descricao}</p>
               <ul class="cargos">{e.cargos.map((cg) => <li><span>{cg.cargo}</span><span class="periodo">{cg.periodo}</span></li>)}</ul>
-              <ul class="exp-itens">{e.itens.map((i) => <li>{i}</li>)}</ul>
+              {e.itens.length > 0 && <ul class="exp-itens">{e.itens.map((i) => <li>{i}</li>)}</ul>}
             </li>
           ))}
         </ol>
@@ -214,8 +163,8 @@ const contatos = [
   <section class="secao contato" id="contato" aria-labelledby="t-contato">
     <div class="conteiner contato-caixa">
       <p class="rotulo">Contato</p>
-      <h2 id="t-contato">Vamos tirar o seu projeto do papel?</h2>
-      <p class="contato-texto">Conte o que você precisa: site, sistema, hospedagem ou rede. Respondo pessoalmente, com uma proposta clara de escopo, prazo e investimento. Atendimento remoto para todo o Brasil.</p>
+      <h2 id="t-contato">Vamos conversar sobre o seu projeto?</h2>
+      <p class="contato-texto">Conte o que você precisa em desenvolvimento ou em redes. Respondo pessoalmente, com uma proposta clara de escopo, prazo e investimento. Atendimento remoto para todo o Brasil.</p>
       <div class="canais">
         {contatos.map((ct, i) => (
           <a class:list={['botao', { contorno: i > 0 }]} href={ct.href} rel="noopener"><Icone nome={ct.tipo} />{ct.rotulo}</a>
@@ -259,63 +208,6 @@ const contatos = [
   .fatos div { background: var(--fundo); padding: 1.6rem 1.75rem; }
   .fatos dt { font-family: var(--serifa); font-size: 2.6rem; line-height: 1; color: var(--acento); }
   .fatos dd { margin: 0.6rem 0 0; color: var(--texto-2); font-size: 0.95rem; }
-
-  /* Cabeçalho em duas colunas (serviços, sobre) */
-  .cabeca-dupla { display: grid; gap: 1.25rem 3rem; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
-  @media (min-width: 900px) { .cabeca-dupla { grid-template-columns: 1fr 1fr; align-items: end; } }
-  .cabeca-dupla h2 { margin-top: 0.85rem; font-size: clamp(2.5rem, 5.4vw, 3.6rem); }
-  .cabeca-dupla > p { color: var(--texto-2); font-size: 1.08rem; }
-
-  /* Serviços */
-  .servicos-grade { display: grid; gap: 1rem; }
-  /* 5 serviços: 2 colunas (o 5º ocupa a linha) ou 3 + 2 numa grade de 6; "Como trabalho" sempre na linha toda */
-  @media (min-width: 720px) {
-    .servicos-grade { grid-template-columns: 1fr 1fr; }
-    .servico:nth-child(5) { grid-column: 1 / -1; }
-    .processo { grid-column: 1 / -1; }
-  }
-  @media (min-width: 1060px) {
-    .servicos-grade { grid-template-columns: repeat(6, 1fr); }
-    .servico { grid-column: span 2; }
-    .servico:nth-child(4), .servico:nth-child(5) { grid-column: span 3; }
-    .processo ol { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
-  }
-  .servico {
-    display: flex; flex-direction: column; gap: 0.8rem; padding: 1.75rem;
-    background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--raio);
-  }
-  .servico h3 { font-size: 1.22rem; }
-  .servico p { color: var(--texto-2); font-size: 0.98rem; flex: 1; }
-  .marcas { list-style: none; margin: 0.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .marcas li { font-size: 0.84rem; color: var(--acento-forte); background: var(--acento-fundo); border-radius: 999px; padding: 0.2rem 0.7rem; }
-
-  .processo {
-    display: flex; flex-direction: column; gap: 1.25rem; padding: 1.75rem;
-    border: 1px dashed var(--acento-borda); border-radius: var(--raio);
-  }
-  .processo h3 { font-size: 1.22rem; }
-  .processo ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; flex: 1; }
-  .processo li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.85rem; }
-  .passo {
-    display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%;
-    border: 1px solid var(--acento-borda); color: var(--acento); font-size: 0.82rem; font-weight: 600;
-  }
-  .processo strong { font-size: 0.98rem; }
-  .processo li p { color: var(--texto-2); font-size: 0.9rem; line-height: 1.5; }
-  .processo .botao { align-self: flex-start; }
-
-
-  /* Modelos: só um bloco que leva à vitrine */
-  .vitrine { display: grid; gap: 1.5rem 3rem; padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--raio); border: 1px solid var(--linha-forte); background: var(--superficie); color: inherit; text-decoration: none; transition: border-color 0.15s; }
-  .vitrine:hover { border-color: var(--acento-borda); color: inherit; }
-  @media (min-width: 900px) { .vitrine { grid-template-columns: 1.1fr 0.9fr; align-items: center; } }
-  .vitrine-texto, .vitrine-itens { display: grid; gap: 0.75rem; align-content: start; }
-  .vitrine-titulo { font-family: var(--serifa); font-size: clamp(2.2rem, 4.6vw, 3.2rem); line-height: 1.1; }
-  .vitrine-desc { color: var(--texto-2); font-size: 1.08rem; }
-  .vitrine-itens > span:not(.abrir-modelo) { position: relative; padding-left: 1.6rem; color: var(--texto-2); }
-  .vitrine-itens > span:not(.abrir-modelo)::before { content: ''; position: absolute; left: 0.2rem; top: 0.6em; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--acento); }
-  .abrir-modelo { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.5rem; font-weight: 600; color: var(--acento-forte); min-height: 32px; }
-  .abrir-modelo :global(svg) { width: 1rem; height: 1rem; }
 
   /* Projetos */
   .projetos { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }

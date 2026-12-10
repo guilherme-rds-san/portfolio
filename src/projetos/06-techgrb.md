@@ -1,8 +1,8 @@
 ---
 ordem: 6
-titulo: TechGRB, hospedagem de sites e sistemas para pequenos negócios
-resumo: Projeto próprio. Plataforma para criar e hospedar sites e sistemas de pequenos negócios (oficinas, comércios, salões, prestadores de serviço) numa nuvem pública com custo mensal de infraestrutura zero, segura por padrão e com deploy automatizado.
-papel: "Projeto próprio: arquitetura da nuvem, segurança, desenvolvimento dos modelos de site e operação"
+titulo: Plataforma de hospedagem de sites e sistemas para pequenos negócios
+resumo: Plataforma para criar e hospedar sites e sistemas de pequenos negócios (oficinas, comércios, salões, prestadores de serviço) numa nuvem pública com custo mensal de infraestrutura zero, segura por padrão e com deploy automatizado.
+papel: "Arquitetura da nuvem, segurança, desenvolvimento dos modelos de site e operação"
 periodo: 2026 – atual, em construção
 stack:
   - "Oracle Cloud (Always Free)"
@@ -18,12 +18,12 @@ stack:
   - "nginx"
   - "Bash"
 area: Plataforma de hospedagem
-proprio: true
+proprio: false
 ---
 
 ## Contexto
 
-Pequenos negócios precisam de presença na internet (um site com serviços, avaliações, mapa e WhatsApp) e, muitas vezes, de um sistema simples de gestão. As opções prontas costumam ter mensalidade alta para o porte deles ou entregam um site genérico. Montei a TechGRB para entregar isso com qualidade de agência e custo de operação mínimo.
+Pequenos negócios precisam de presença na internet (um site com serviços, avaliações, mapa e WhatsApp) e, muitas vezes, de um sistema simples de gestão. As opções prontas costumam ter mensalidade alta para o porte deles ou entregam um site genérico. Montei esta plataforma para a TechGRB, empresa que fundei com um sócio, para entregar isso com qualidade de agência e custo de operação mínimo.
 
 ## O problema
 

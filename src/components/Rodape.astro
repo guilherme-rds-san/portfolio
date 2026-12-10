@@ -1,10 +1,10 @@
 ---
-import { perfil, empresa } from '../conteudo/perfil';
+import { perfil } from '../conteudo/perfil';
 const ano = new Date().getFullYear();
 ---
 <footer class="rodape">
   <div class="conteiner linha">
-    <p><strong>{perfil.nome}</strong>. {perfil.papel}. {empresa.nome}: {empresa.chamada.toLowerCase()}.</p>
+    <p><strong>{perfil.nome}</strong>. {perfil.papel}.</p>
     <p class="nota">© {ano}. Os projetos são descritos sem dados que identifiquem infraestrutura, clientes ou pessoas.</p>
   </div>
 </footer>
